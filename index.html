@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Search</h1>
+
+        <div class="mode-buttons" role="group" aria-label="Search mode">
+            <button type="button" class="mode-btn active" data-mode="internet">Internet Search</button>
+            <button type="button" class="mode-btn" data-mode="ai">AI Search</button>
+        </div>
+
+        <form id="search-form" class="search-form" autocomplete="off">
+            <input type="text" id="search-input" name="term"
+                   placeholder="Search the internet..." required>
+            <button type="submit" id="search-submit">Search</button>
+        </form>
+
+        <p id="status" class="status" aria-live="polite"></p>
+        <section id="results" class="results"></section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
